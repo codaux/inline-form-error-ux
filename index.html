@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inline Form Error UX Redesign</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">UX micro interaction case study</p>
+      <h1 id="page-title">Inline Form Error UX Redesign</h1>
+      <p class="hero-subtitle">Helping users fix form mistakes before they submit.</p>
+    </section>
+
+    <section class="comparison" aria-label="Before and after form validation comparison">
+      <article class="demo-card before-card" aria-labelledby="before-title">
+        <div class="card-header">
+          <div>
+            <span class="label label-before">Before</span>
+            <h2 id="before-title">Late and vague errors</h2>
+          </div>
+          <span class="status-chip">Late feedback</span>
+          <p>Feedback appears only after submit, with unclear messages separated from the task.</p>
+        </div>
+
+        <form class="demo-form" id="before-form" novalidate>
+          <div class="field-stack">
+            <label for="before-email">Email</label>
+            <input id="before-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+          </div>
+
+          <div class="field-stack">
+            <label for="before-password">Password</label>
+            <input id="before-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password">
+          </div>
+
+          <div class="field-stack">
+            <label for="before-confirm">Confirm password</label>
+            <input id="before-confirm" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repeat password">
+          </div>
+
+          <button class="button button-primary" type="submit">Create account</button>
+
+          <div class="summary-panel" id="before-errors" aria-live="polite" hidden>
+            <p class="summary-title">Please fix these issues</p>
+            <ul id="before-error-list"></ul>
+          </div>
+        </form>
+      </article>
+
+      <article class="demo-card after-card" aria-labelledby="after-title">
+        <div class="card-header">
+          <div>
+            <span class="label label-after">After</span>
+            <h2 id="after-title">Inline guided validation</h2>
+          </div>
+          <span class="status-chip">Live guidance</span>
+          <p>Feedback stays close to each field and updates as the user makes progress.</p>
+        </div>
+
+        <form class="demo-form" id="after-form" novalidate>
+          <div class="field-stack validated-field" data-field="email">
+            <label for="after-email">Email</label>
+            <div class="input-wrap">
+              <input id="after-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="after-email-message" aria-invalid="false">
+              <span class="state-icon" id="after-email-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-message" id="after-email-message" aria-live="polite"></p>
+          </div>
+
+          <div class="field-stack validated-field" data-field="password">
+            <label for="after-password">Password</label>
+            <div class="input-wrap">
+              <input id="after-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="password-checklist" aria-invalid="false">
+              <span class="state-icon" id="after-password-icon" aria-hidden="true"></span>
+            </div>
+            <ul class="checklist" id="password-checklist" aria-label="Password requirements">
+              <li data-rule="length"><span aria-hidden="true">○</span>8+ characters</li>
+              <li data-rule="number"><span aria-hidden="true">○</span>One number</li>
+              <li data-rule="uppercase"><span aria-hidden="true">○</span>One uppercase letter</li>
+            </ul>
+          </div>
+
+          <div class="field-stack validated-field" data-field="confirm">
+            <label for="after-confirm">Confirm password</label>
+            <div class="input-wrap">
+              <input id="after-confirm" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repeat password" aria-describedby="after-confirm-message" aria-invalid="false">
+              <span class="state-icon" id="after-confirm-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-message" id="after-confirm-message" aria-live="polite"></p>
+          </div>
+
+          <button class="button button-primary" id="after-submit" type="submit" disabled>Create account</button>
+          <p class="success-panel" id="after-success" aria-live="polite" hidden>Account ready to create</p>
+        </form>
+      </article>
+    </section>
+
+    <section class="insights" aria-label="Case study explanation">
+      <article>
+        <span class="section-kicker">Problem</span>
+        <h2>Users often see errors too late or without enough guidance.</h2>
+        <p>Delayed, vague validation makes people scan the page, interpret generic messages, and guess which field needs attention.</p>
+      </article>
+      <article>
+        <span class="section-kicker">Solution</span>
+        <h2>Move validation closer to the field and explain exactly what needs to be fixed.</h2>
+        <p>Live field-level feedback turns recovery into a clear checklist instead of a failed submission loop.</p>
+      </article>
+      <article>
+        <span class="section-kicker">UX benefit</span>
+        <h2>Reduce confusion and help users recover faster.</h2>
+        <p>Specific inline guidance prevents repeated failed submissions and gives users a visible path to a valid form.</p>
+      </article>
+    </section>
+
+    <section class="technical-notes" aria-labelledby="notes-title">
+      <span class="section-kicker">Technical notes</span>
+      <h2 id="notes-title">Client-side validation as a UX prototype</h2>
+      <p>This demo uses client side validation and live field state changes to show how inline feedback improves form usability.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
